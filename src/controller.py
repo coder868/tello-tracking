@@ -2,7 +2,10 @@
 import numpy as np
 
 
-def compute_control(target_xy, frame_center, kp=(0.3, 0.3), max_speed=30):
+def compute_control(target_xy=None, frame_center=None, kp=(0.3, 0.3), max_speed=30):
+
+    if target_xy==None and frame_center==None:
+        return reactive_fallback()
     
     tx, ty = target_xy
     cx, cy = frame_center

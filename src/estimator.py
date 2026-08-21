@@ -32,13 +32,21 @@ def make_estimator(dt=1 / 30, process_var=5.0, measurement_var=10.0):
     return kf
 
 
-def estimate(kf, detection):
+def estimate(kf, detection, dt):
     
     kf.predict()
 
-    used_measurement = detection is not None
-    if used_measurement:
-        kf.update(np.array(detection))
+    used_measurement = False
+    if detection is None:
+        detections = []
+    else:
+        detections = [detection]
+
+    for det in detections:
+        if det.tag_id == 1: # TODO only use tag 1
+            kf.update(np.array(det.center))
+            used_measurement = True
+            break
 
     x, y, vx, vy = kf.x
     return {
